@@ -1,0 +1,36 @@
+[project]
+name = "py-cli"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{name = "Add author name"}]
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+    "pytest-cov>=6.2.1",
+    "pytest-randomly>=3.16.0",
+    "pytest-xdist>=3.8.0",
+]
+
+[tool.pytest.ini_options]
+python_files = ["**test_*.py"]
+norecursedirs = [".venv",  ".vscode", ".*", "__pycache__", ".pytest_cache"]
+addopts = "--cov=py_cli --cov report"
+
+[tool.coverage.run]
+data_file = "./tmp/.coverage"
+source = ["py_cli/**/"]
+branch = true
+omit=["__init__.py", "__main__.py"]
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
